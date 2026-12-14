@@ -5,21 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FDE Desk · 一个人的 AI 交付公司</title>
 <meta name="description" content="FDE Desk 是一家一人公司（OPC）。不带团队，不转包，不收管理费。独立架构师直接给你做 AI 落地交付：从现场诊断到生产上线。">
+<link rel="canonical" href="https://fdedesk.cn/">
 <meta property="og:title" content="FDE Desk · 一个人的 AI 交付公司">
 <meta property="og:description" content="不带团队，不转包，不收管理费。独立架构师直接给你做 AI 落地交付，不占你的编制。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fdedesk.cn/">
+<meta property="og:site_name" content="FDE Desk">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://fdedesk.cn/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FDE Desk · 一个人的 AI 交付公司">
+<meta name="twitter:description" content="不带团队，不转包，不收管理费。独立架构师直接给你做 AI 落地交付，不占你的编制。">
+<meta name="twitter:image" content="https://fdedesk.cn/og-image.jpg">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root{
     --paper:#ffffff;
     --ink:#111b2b;
     --slate:#5a6678;
-    --mute:#8b95a5;
+    --mute:#6b7686;
     --rule:#dfe4ec;
     --soft:#f6f8fa;
     --mark:#d9662e;
+    --mark-deep:#a8491b;
     --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
     --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
     --max:760px;
@@ -34,14 +46,30 @@
   .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
   a{color:inherit;text-decoration:none}
   a:focus-visible,button:focus-visible{outline:2px solid var(--mark);outline-offset:4px;border-radius:2px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+  .skip{
+    position:absolute;left:-9999px;top:0;z-index:10;
+    background:var(--ink);color:#fff;padding:10px 16px;font-size:14px;
+  }
+  .skip:focus{left:12px;top:12px}
 
   /* ---------- top ---------- */
   .top{display:flex;align-items:center;gap:14px;padding:34px 0 0}
+  .top picture{display:block;line-height:0}
   .top img{width:44px;height:44px;border-radius:50%;display:block}
   .top .who{font-size:15px;font-weight:700;letter-spacing:.01em}
-  .top .what{font-size:12.5px;color:var(--mute);margin-top:3px}
-  .top .mail{margin-left:auto;font-size:13.5px;color:var(--slate)}
-  .top .mail:hover{color:var(--ink)}
+  .top .what{font-size:13px;color:var(--mute);margin-top:3px}
+  .top .mail{
+    margin-left:auto;font-size:13.5px;color:var(--slate);
+    padding:6px 0 6px 12px;
+  }
+  .top .mail:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .top .mail-short{display:none}
 
   /* ---------- hero ---------- */
   .hero{padding:64px 0 0}
@@ -56,12 +84,12 @@
   .hero p + p{margin-top:14px}
   .hero .cta{
     display:inline-flex;align-items:baseline;gap:10px;
-    margin-top:34px;padding-bottom:6px;
+    margin-top:34px;padding:6px 0;
     border-bottom:1.5px solid var(--ink);
     font-size:18px;font-weight:600;
   }
   .hero .cta span{font-size:13px;font-weight:400;color:var(--mute)}
-  .hero .cta:hover{border-color:var(--mark);color:var(--mark)}
+  .hero .cta:hover{border-color:var(--mark-deep);color:var(--mark-deep)}
 
   /* ---------- section ---------- */
   section{padding:76px 0 0}
@@ -80,20 +108,21 @@
   .cv .say{font-size:14.5px;color:var(--slate);line-height:1.6}
   .cv .after{margin-top:22px;font-size:15.5px;color:#3d4759;line-height:1.8;max-width:36em}
 
-  /* ---------- compare table ---------- */
-  .cmp{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
-  .cmp th{
-    text-align:left;font-size:13px;font-weight:600;color:var(--mute);
-    padding:16px 18px 12px 0;vertical-align:bottom;
+  /* ---------- compare ---------- */
+  .cmp{margin-top:26px}
+  .cmp-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:0 36px;
+    padding:16px 0;border-top:1px solid var(--rule);
   }
-  .cmp th:last-child{color:var(--ink)}
-  .cmp td{
-    padding:15px 18px 15px 0;border-top:1px solid var(--rule);
-    font-size:15.5px;line-height:1.65;vertical-align:top;
+  .cmp-row:first-of-type{border-top:0;padding-top:0}
+  .cmp-cell{font-size:15.5px;line-height:1.65}
+  .cmp-cell b{font-weight:600;color:#39445c;display:block;font-size:15.5px}
+  .cmp-cell .cmp-tx{display:block;color:var(--slate)}
+  .cmp-cell.is-me{color:var(--ink)}
+  .cmp-cell .cmp-lb{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;
   }
-  .cmp td:first-child{color:var(--slate);width:44%}
-  .cmp td:first-child b{font-weight:600;color:#39445c;display:block;font-size:15.5px}
-  .cmp td:last-child{color:var(--ink)}
 
   /* ---------- works ---------- */
   .works{margin-top:8px}
@@ -105,17 +134,34 @@
   .work .res b{color:#39445c;font-weight:600}
 
   /* ---------- price ---------- */
-  .price{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
-  .price th{
-    text-align:left;font-size:13px;font-weight:600;color:var(--mute);
-    padding:16px 16px 12px 0;
+  .plans-head{
+    display:grid;grid-template-columns:96px 168px 1fr;gap:0 16px;
+    padding:14px 0 12px;font-size:13px;font-weight:600;color:var(--mute);
   }
-  .price td{padding:16px 16px 16px 0;border-top:1px solid var(--rule);vertical-align:top;font-size:15.5px}
-  .price td.k{font-weight:700;width:24%}
-  .price td.v{width:26%}
-  .price td.v b{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--mark);letter-spacing:-.01em;white-space:nowrap;display:inline-block}
-  .price td.v b i{font-family:var(--sans);font-style:normal;font-size:13px;font-weight:400;color:var(--mute);margin-left:3px}
-  .price td.n{color:var(--slate);font-size:14.5px;line-height:1.65}
+  .plans{margin-top:0}
+  .plan{
+    display:grid;grid-template-columns:96px 168px 1fr;gap:0 16px;
+    align-items:baseline;padding:16px 0;border-top:1px solid var(--rule);
+  }
+  .plan-k{font-weight:700;font-size:15.5px}
+  .plan-v b{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--mark);letter-spacing:-.01em;white-space:nowrap}
+  .plan-v i{font-style:normal;font-size:13px;color:var(--mute);margin-left:3px}
+  .plan-n{color:var(--slate);font-size:14.5px;line-height:1.65}
+
+  /* ---------- steps ---------- */
+  .steps{margin-top:8px;list-style:none;counter-reset:s}
+  .steps li{
+    counter-increment:s;position:relative;
+    padding:18px 0 18px 52px;border-top:1px solid var(--rule);
+    font-size:15.5px;color:#3d4759;line-height:1.75;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:18px;
+    width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--rule);border-radius:50%;
+    font-family:var(--serif);font-size:14px;font-weight:700;color:var(--mark);
+  }
+  .steps li b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:2px}
 
   /* ---------- no list ---------- */
   .nolist{margin-top:20px;display:grid;gap:10px}
@@ -126,12 +172,22 @@
   .contact{margin-top:76px;padding:44px 0 0;border-top:1px solid var(--ink)}
   .contact h2{border:0;padding:0;font-size:clamp(26px,4.4vw,34px)}
   .contact .lead{margin-top:16px;font-size:16.5px;color:#37415a;max-width:33em}
-  .ways{margin-top:30px;display:grid;gap:2px}
-  .way{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-top:1px solid var(--rule)}
+  .ways{margin-top:30px;display:grid}
+  .way{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding:15px 0;border-top:1px solid var(--rule);
+  }
   .way:last-child{border-bottom:1px solid var(--rule)}
   .way .lb{font-size:13px;color:var(--mute);width:64px;flex:none}
+  .way .vl-group{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
   .way .vl{font-size:17px;font-weight:600;letter-spacing:.01em}
-  .way a.vl:hover{color:var(--mark)}
+  .way a.vl:hover{color:var(--mark-deep);text-decoration:underline;text-underline-offset:4px}
+  .way .copy{
+    font-size:12.5px;color:var(--slate);
+    border:1px solid var(--rule);border-radius:3px;
+    padding:2px 9px;
+  }
+  .way .copy:hover{border-color:var(--slate);color:var(--ink)}
   .way .hint{font-size:13px;color:var(--mute);margin-left:auto;text-align:right;flex:none}
 
   footer{margin-top:64px;padding:26px 0 52px;border-top:1px solid var(--rule);
@@ -145,12 +201,20 @@
   @media (prefers-reduced-motion:reduce){
     .fx{opacity:1;transform:none;animation:none}
   }
+  @media print{
+    .fx{opacity:1;transform:none;animation:none}
+    .skip,.way .copy,.hero .cta span{display:none}
+    a[href]::after{content:""}
+    body{font-size:11pt}
+  }
 
   @media (max-width:640px){
     body{font-size:16px}
     .wrap{padding:0 20px}
     .top{padding-top:26px}
-    .top .mail{display:none}
+    .top .mail{padding-right:0}
+    .top .mail-full{display:none}
+    .top .mail-short{display:inline}
     .hero{padding-top:48px}
     .hero p{font-size:17px}
     section{padding-top:58px}
@@ -158,179 +222,253 @@
     .cv .co{width:100%;font-size:19px}
     .cv .role{width:auto;margin-right:8px}
     .cv .say{width:100%}
-    .cmp td:first-child{width:46%}
-    .cmp td,.price td{padding-right:10px;font-size:15px}
-    .price td.v b{font-size:17px}
+
+    /* 对比区：两列变堆叠，每格自带标签 */
+    .cmp{margin-top:20px}
+    .cmp-row{
+      grid-template-columns:1fr;gap:10px;
+      padding:18px 0;
+    }
+    .cmp-cell{font-size:15px}
+    .cmp-cell .cmp-lb{
+      position:static;width:auto;height:auto;overflow:visible;clip:auto;
+      display:block;font-size:12px;color:var(--mute);letter-spacing:.06em;
+      margin-bottom:3px;
+    }
+    .cmp-cell.is-me{padding-left:12px;border-left:2px solid var(--mark)}
+
+    /* 价格：方式与价格同一行，说明换行 */
+    .plan{grid-template-columns:88px 1fr;gap:2px 12px;padding:16px 0}
+    .plans-head{display:none}
+    .plan-n{grid-column:1 / -1;font-size:14.5px;margin-top:4px}
+
+    .steps li{padding-left:46px}
+    .steps li::before{width:26px;height:26px;font-size:13px;top:19px}
+
     .way{flex-wrap:wrap;gap:6px}
+    .way .copy{min-height:36px;padding:7px 14px;font-size:13px}
     .way .hint{margin-left:0;width:100%;text-align:left}
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">跳到正文</a>
 <div class="wrap">
 
-  <div class="top fx">
-    <img src="logo.png" alt="FDE Desk" width="44" height="44">
+  <header class="top fx">
+    <picture>
+      <source srcset="logo-88.webp 1x, logo-176.webp 2x" type="image/webp">
+      <img src="logo-88.png" srcset="logo-88.png 1x, logo-176.png 2x"
+           width="44" height="44" alt="">
+    </picture>
     <div>
       <div class="who">FDE Desk</div>
       <div class="what">一人公司 · OPC</div>
     </div>
-    <a class="mail" href="mailto:tenkercloud@foxmail.com">tenkercloud@foxmail.com</a>
-  </div>
-
-  <header class="hero fx">
-    <h1><span class="cut">一个人的</span><span class="cut">AI 交付公司。</span></h1>
-    <p>我是架构师，一个人做 AI 落地交付：从现场诊断、方案、PoC，到生产上线，全程我自己动手。</p>
-    <p>离开大厂一个人做，不是因为只能一个人做，是因为一个人能做得更好、也更便宜。</p>
-    <a class="cta" href="#contact">微信 15394208754 <span>加我直接说事</span></a>
+    <a class="mail" href="mailto:tenkercloud@foxmail.com">
+      <span class="mail-full">tenkercloud@foxmail.com</span><span class="mail-short">邮件</span>
+    </a>
   </header>
 
-  <section>
-    <h2>在这几家公司做过技术专家和架构师</h2>
-    <div class="cv">
-      <div class="row">
-        <span class="co">阿里巴巴</span><span class="role">技术专家</span>
-        <span class="say">见过真正的工程体系长什么样，也见过它有多贵。</span>
-      </div>
-      <div class="row">
-        <span class="co">海康威视</span><span class="role">架构师</span>
-        <span class="say">设备侧到平台侧都做过，知道现场那一段为什么总出问题。</span>
-      </div>
-      <div class="row">
-        <span class="co">宇泛智能</span><span class="role">架构师</span>
-        <span class="say">算法离落地最近的一步，模型怎么变成客户能用起来的东西。</span>
-      </div>
-      <div class="row">
-        <span class="co">遥望网络</span><span class="role">技术专家</span>
-        <span class="say">内容与直播电商的规模化生产，量一大，什么都会崩一次。</span>
-      </div>
-    </div>
-    <p class="after">这些年带过团队，也管过项目，所以我知道一份交付该长什么样、在哪里会失控。现在一个人做，是把大厂那套判断力带出来，去掉大厂那套开销。</p>
-  </section>
+  <main id="main">
 
-  <section>
-    <h2>你买到的不是人力，是一个人的判断</h2>
-    <p class="note">不带团队，不转包，不收管理费。外包公司卖的是一支队伍和一套流程，报价里有一半是你不需要的东西。下面这张表是两者的差别。</p>
-    <table class="cmp">
-      <thead>
-        <tr><th>找一家公司</th><th>找我</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>销售与售前</b>方案团队、投标、商务，这部分成本摊在你的账单里</td>
-          <td>没有销售，你付的钱只买工时</td>
-        </tr>
-        <tr>
-          <td><b>三次转述</b>你 → 客户经理 → 项目经理 → 真正写代码的人</td>
-          <td>你直接跟干活的人说话，要改什么当天就动</td>
-        </tr>
-        <tr>
-          <td><b>按人月算</b>人闲着也付，项目间隙照样计费</td>
-          <td>进项目才计费，人走即结</td>
-        </tr>
-        <tr>
-          <td><b>出问题找客户经理</b>然后等内部升级</td>
-          <td>出问题找我本人，当天给结论</td>
-        </tr>
-        <tr>
-          <td><b>不占编制</b>但占一个供应商名额，要过准入流程</td>
-          <td>不占编制，也不占供应商名额；需要走合同就走公司主体，能开票</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+    <header class="hero fx">
+      <h1><span class="cut">一个人的</span><span class="cut">AI 交付公司。</span></h1>
+      <p>我是架构师，一个人做 AI 落地交付：从现场诊断、方案、PoC，到生产上线，全程我自己动手。</p>
+      <p>离开大厂一个人做，不是因为只能一个人做，是因为一个人能做得更好、也更便宜。</p>
+      <a class="cta" href="#contact">微信 15394208754 <span>加我直接说事</span></a>
+    </header>
 
-  <section>
-    <h2>我自己从零做出来、并且在长期跑的东西</h2>
-    <p class="note">这四个系统不是给客户做的 PPT，是我自己做的软件。能不能一个人顶一组，看这个比看简历准。</p>
-    <div class="works">
-      <div class="work">
-        <h3>AI 漫剧生产系统</h3>
-        <p>剧本拆解、分镜、角色与场景一致性、批量出片、配音合成，串成一条流水线。难的不是出图，是量产时不串脸、画风不漂——把一致性做成工程约束，而不是靠反复抽卡。</p>
-        <div class="res">单集周期与返工率 <b>可现场出数据</b></div>
+    <section id="track" aria-labelledby="track-h">
+      <h2 id="track-h">在这几家公司做过技术专家和架构师</h2>
+      <div class="cv">
+        <div class="row">
+          <span class="co">阿里巴巴</span><span class="role">技术专家</span>
+          <span class="say">见过真正的工程体系长什么样，也见过它有多贵。</span>
+        </div>
+        <div class="row">
+          <span class="co">海康威视</span><span class="role">架构师</span>
+          <span class="say">设备侧到平台侧都做过，知道现场那一段为什么总出问题。</span>
+        </div>
+        <div class="row">
+          <span class="co">宇泛智能</span><span class="role">架构师</span>
+          <span class="say">算法离落地最近的一步，模型怎么变成客户能用起来的东西。</span>
+        </div>
+        <div class="row">
+          <span class="co">遥望网络</span><span class="role">技术专家</span>
+          <span class="say">内容与直播电商的规模化生产，量一大，什么都会崩一次。</span>
+        </div>
       </div>
-      <div class="work">
-        <h3>新媒体 AI 运营系统</h3>
-        <p>选题、成稿、多平台适配、发布、数据回收与迭代形成闭环，支撑多账号内容矩阵。把人盯账号换成系统管节奏。</p>
-        <div class="res">人效与产出量级 <b>可现场出数据</b></div>
-      </div>
-      <div class="work">
-        <h3>通用 AI 编程工作台</h3>
-        <p>把 AI 编程从对话框里的聊天，变成可审计的工程流程：代码库理解、任务拆解、工具调用、变更评审与回滚。适合有存量代码、又要控风险的团队。</p>
-        <div class="res">交付周期与采纳率 <b>可现场出数据</b></div>
-      </div>
-      <div class="work">
-        <h3>AI 销售工作台</h3>
-        <p>线索挖掘、客户画像、话术生成、跟进节奏与 CRM 打通，把销售动作沉淀成组织资产，解决换个销售就换一套打法。</p>
-        <div class="res">转化率与人均产出 <b>可现场出数据</b></div>
-      </div>
-    </div>
-  </section>
+      <p class="after">这些年带过团队，也管过项目，所以我知道一份交付该长什么样、在哪里会失控。现在一个人做，是把大厂那套判断力带出来，去掉大厂那套开销。</p>
+    </section>
 
-  <section>
-    <h2>怎么合作，什么价</h2>
-    <table class="price">
-      <thead>
-        <tr><th>方式</th><th>起步价</th><th>适合什么情况</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="k">按月</td>
-          <td class="v"><b>2 万<i>起 / 人月</i></b></td>
-          <td class="n">连续几件事要做。含全部工时，不另收管理费，人走即结。</td>
-        </tr>
-        <tr>
-          <td class="k">按天</td>
-          <td class="v"><b>1200<i>起 / 天</i></b></td>
-          <td class="n">只在关键节点进场：架构设计、PoC 定调、上线验收、方案评审。</td>
-        </tr>
-        <tr>
-          <td class="k">两周 PoC</td>
-          <td class="v"><b>1.5 万<i>起</i></b></td>
-          <td class="n">先花小钱看能不能成。跑通再谈正式合作，跑不通你损失可控。</td>
-        </tr>
-        <tr>
-          <td class="k">按项目</td>
-          <td class="v"><b>一项目一价</b></td>
-          <td class="n">需求清晰、有验收标准。按交付物结，做不完不收尾款。</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="note">价格是区间，按场景和周期定。你可以先给一个最痛的小场景，我给个两周能做到什么程度的判断，不收钱。</p>
-  </section>
+    <section id="why" aria-labelledby="why-h">
+      <h2 id="why-h">你买到的不是人力，是一个人的判断</h2>
+      <p class="note">不带团队，不转包，不收管理费。外包公司卖的是一支队伍和一套流程，报价里有一半是你不需要的东西。下面这张表是两者的差别。</p>
+      <div class="cmp">
+        <div class="cmp-row">
+          <div class="cmp-cell">
+            <span class="cmp-lb">找一家公司</span>
+            <b>销售与售前</b>
+            <span class="cmp-tx">方案团队、投标、商务，这部分成本摊在你的账单里</span>
+          </div>
+          <div class="cmp-cell is-me">
+            <span class="cmp-lb">找我</span>
+            <span class="cmp-tx">没有销售，你付的钱只买工时</span>
+          </div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-cell">
+            <span class="cmp-lb">找一家公司</span>
+            <b>三次转述</b>
+            <span class="cmp-tx">你 → 客户经理 → 项目经理 → 真正写代码的人</span>
+          </div>
+          <div class="cmp-cell is-me">
+            <span class="cmp-lb">找我</span>
+            <span class="cmp-tx">你直接跟干活的人说话，要改什么当天就动</span>
+          </div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-cell">
+            <span class="cmp-lb">找一家公司</span>
+            <b>按人月算</b>
+            <span class="cmp-tx">人闲着也付，项目间隙照样计费</span>
+          </div>
+          <div class="cmp-cell is-me">
+            <span class="cmp-lb">找我</span>
+            <span class="cmp-tx">进项目才计费，人走即结</span>
+          </div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-cell">
+            <span class="cmp-lb">找一家公司</span>
+            <b>出问题找客户经理</b>
+            <span class="cmp-tx">然后等内部升级</span>
+          </div>
+          <div class="cmp-cell is-me">
+            <span class="cmp-lb">找我</span>
+            <span class="cmp-tx">出问题找我本人，当天给结论</span>
+          </div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-cell">
+            <span class="cmp-lb">找一家公司</span>
+            <b>不占编制</b>
+            <span class="cmp-tx">但占一个供应商名额，要过准入流程</span>
+          </div>
+          <div class="cmp-cell is-me">
+            <span class="cmp-lb">找我</span>
+            <span class="cmp-tx">不占编制，也不占供应商名额；需要走合同就走公司主体，能开票</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>我不接什么</h2>
-    <ul class="nolist">
-      <li>需要几十人并行的大团队交付</li>
-      <li>需要投标资质、大额垫资的项目</li>
-      <li>长期驻场超过三个月的岗位型需求</li>
-      <li>纯人力填充、不需要判断力的活</li>
-    </ul>
-    <p class="note">写清楚不接什么，是为了让你判断接得上的那部分我能不能负责到底。</p>
-  </section>
+    <section id="works" aria-labelledby="works-h">
+      <h2 id="works-h">我自己从零做出来、并且在长期跑的东西</h2>
+      <p class="note">这四个系统不是给客户做的 PPT，是我自己做的软件。能不能一个人顶一组，看这个比看简历准。每项的指标我都能当场出数据。</p>
+      <div class="works">
+        <div class="work">
+          <h3>AI 漫剧生产系统</h3>
+          <p>剧本拆解、分镜、角色与场景一致性、批量出片、配音合成，串成一条流水线。难的不是出图，是量产时不串脸、画风不漂——把一致性做成工程约束，而不是靠反复抽卡。</p>
+          <div class="res">单集周期与返工率</div>
+        </div>
+        <div class="work">
+          <h3>新媒体 AI 运营系统</h3>
+          <p>选题、成稿、多平台适配、发布、数据回收与迭代形成闭环，支撑多账号内容矩阵。把人盯账号换成系统管节奏。</p>
+          <div class="res">人效与产出量级</div>
+        </div>
+        <div class="work">
+          <h3>通用 AI 编程工作台</h3>
+          <p>把 AI 编程从对话框里的聊天，变成可审计的工程流程：代码库理解、任务拆解、工具调用、变更评审与回滚。适合有存量代码、又要控风险的团队。</p>
+          <div class="res">交付周期与采纳率</div>
+        </div>
+        <div class="work">
+          <h3>AI 销售工作台</h3>
+          <p>线索挖掘、客户画像、话术生成、跟进节奏与 CRM 打通，把销售动作沉淀成组织资产，解决换个销售就换一套打法。</p>
+          <div class="res">转化率与人均产出</div>
+        </div>
+      </div>
+    </section>
 
-  <section class="contact" id="contact">
-    <h2>现在能聊什么</h2>
-    <p class="lead">你手上如果有一个 AI 的活，缺人、又不想为它专门占一个编制，先跟我说两句。不用先给需求文档，说清楚业务在卡哪里就行。</p>
-    <div class="ways">
-      <div class="way">
-        <span class="lb">微信</span>
-        <a class="vl" href="#contact">15394208754</a>
-        <span class="hint">加我时说一句在哪个渠道看到的</span>
+    <section id="price" aria-labelledby="price-h">
+      <h2 id="price-h">怎么合作，什么价</h2>
+      <div class="plans-head" aria-hidden="true">
+        <span>方式</span><span>起步价</span><span>适合什么情况</span>
       </div>
-      <div class="way">
-        <span class="lb">邮箱</span>
-        <a class="vl" href="mailto:tenkercloud@foxmail.com">tenkercloud@foxmail.com</a>
-        <span class="hint">工作日当天回</span>
+      <div class="plans">
+        <div class="plan">
+          <span class="plan-k">按月</span>
+          <span class="plan-v"><b>2 万</b><i>起 / 人月</i></span>
+          <p class="plan-n">连续几件事要做。含全部工时，不另收管理费，人走即结。</p>
+        </div>
+        <div class="plan">
+          <span class="plan-k">按天</span>
+          <span class="plan-v"><b>1200</b><i>起 / 天</i></span>
+          <p class="plan-n">只在关键节点进场：架构设计、PoC 定调、上线验收、方案评审。</p>
+        </div>
+        <div class="plan">
+          <span class="plan-k">两周 PoC</span>
+          <span class="plan-v"><b>1.5 万</b><i>起</i></span>
+          <p class="plan-n">先花小钱看能不能成。跑通再谈正式合作，跑不通你损失可控。</p>
+        </div>
+        <div class="plan">
+          <span class="plan-k">按项目</span>
+          <span class="plan-v"><b>一项目一价</b></span>
+          <p class="plan-n">需求清晰、有验收标准。按交付物结，做不完不收尾款。</p>
+        </div>
       </div>
-      <div class="way">
-        <span class="lb">当面</span>
-        <span class="vl" style="font-size:16px;font-weight:500">合肥 · 青岛 · 郑州 · 济南</span>
-        <span class="hint">可上门，差旅另计</span>
+      <p class="note">价格是区间，按场景和周期定。你可以先给一个最痛的小场景，我给个两周能做到什么程度的判断，不收钱。</p>
+    </section>
+
+    <section id="process" aria-labelledby="process-h">
+      <h2 id="process-h">从一句话到上线</h2>
+      <ol class="steps">
+        <li><b>说清楚业务在卡哪里</b>不用先给需求文档，一两条消息就够。</li>
+        <li><b>我给判断</b>拿最痛的小场景来，我给你两周能做到什么程度的判断，不收钱。</li>
+        <li><b>两周 PoC</b>先花小钱看能不能成。跑通再谈正式合作，跑不通你损失可控。</li>
+        <li><b>按交付物结</b>需求清晰、有验收标准的按项目结，做不完不收尾款。</li>
+      </ol>
+    </section>
+
+    <section id="no" aria-labelledby="no-h">
+      <h2 id="no-h">我不接什么</h2>
+      <ul class="nolist">
+        <li>需要几十人并行的大团队交付</li>
+        <li>需要投标资质、大额垫资的项目</li>
+        <li>长期驻场超过三个月的岗位型需求</li>
+        <li>纯人力填充、不需要判断力的活</li>
+      </ul>
+      <p class="note">写清楚不接什么，是为了让你判断接得上的那部分我能不能负责到底。</p>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">现在能聊什么</h2>
+      <p class="lead">你手上如果有一个 AI 的活，缺人、又不想为它专门占一个编制，先跟我说两句。不用先给需求文档，说清楚业务在卡哪里就行。</p>
+      <div class="ways">
+        <div class="way">
+          <span class="lb">微信</span>
+          <span class="vl-group">
+            <a class="vl" href="tel:+8615394208754">15394208754</a>
+            <button type="button" class="copy" data-copy="15394208754" data-label="复制微信号">复制微信号</button>
+          </span>
+          <span class="hint">加我时说一句在哪个渠道看到的</span>
+        </div>
+        <div class="way">
+          <span class="lb">邮箱</span>
+          <a class="vl" href="mailto:tenkercloud@foxmail.com">tenkercloud@foxmail.com</a>
+          <span class="hint">工作日当天回</span>
+        </div>
+        <div class="way">
+          <span class="lb">当面</span>
+          <span class="vl" style="font-size:16px;font-weight:500">合肥 · 青岛 · 郑州 · 济南</span>
+          <span class="hint">可上门，差旅另计</span>
+        </div>
       </div>
-    </div>
-  </section>
+      <p class="sr-only" role="status" id="copy-status"></p>
+    </section>
+
+  </main>
 
   <footer>
     <span>FDE Desk · 一人公司（OPC）</span>
@@ -338,5 +476,61 @@
   </footer>
 
 </div>
+<script>
+(function () {
+  var status = document.getElementById('copy-status');
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:absolute;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function selectText(el) {
+    if (!el) return false;
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    return sel.toString().length > 0;
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var label = btn.getAttribute('data-label') || btn.textContent;
+
+      function report(ok) {
+        if (ok) {
+          btn.textContent = '已复制';
+          if (status) status.textContent = '微信号已复制：' + text;
+        } else {
+          var picked = selectText(btn.parentNode.querySelector('.vl'));
+          btn.textContent = picked ? '已选中，按 ⌘C' : '复制失败';
+          if (status) status.textContent = picked
+            ? '浏览器不允许直接复制，号码已选中，请按 ⌘C 或长按复制'
+            : '复制失败，请手动选中号码';
+        }
+        setTimeout(function () { btn.textContent = label; }, 2600);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { report(true); },
+          function () { report(legacyCopy(text)); });
+      } else {
+        report(legacyCopy(text));
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
