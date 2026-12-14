@@ -75,13 +75,13 @@
   .cv{margin-top:6px}
   .cv .row{display:flex;align-items:baseline;gap:18px;padding:15px 0;border-top:1px solid var(--rule)}
   .cv .row:first-child{border-top:0}
-  .cv .co{font-size:17.5px;font-weight:700;letter-spacing:-.01em;width:130px;flex:none}
+  .cv .co{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.01em;width:138px;flex:none}
   .cv .role{font-size:14px;color:var(--mute);flex:none;width:96px}
   .cv .say{font-size:14.5px;color:var(--slate);line-height:1.6}
   .cv .after{margin-top:22px;font-size:15.5px;color:#3d4759;line-height:1.8;max-width:36em}
 
   /* ---------- compare table ---------- */
-  .cmp{width:100%;border-collapse:collapse;margin-top:8px}
+  .cmp{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
   .cmp th{
     text-align:left;font-size:13px;font-weight:600;color:var(--mute);
     padding:16px 18px 12px 0;vertical-align:bottom;
@@ -105,15 +105,15 @@
   .work .res b{color:#39445c;font-weight:600}
 
   /* ---------- price ---------- */
-  .price{width:100%;border-collapse:collapse;margin-top:8px}
+  .price{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
   .price th{
     text-align:left;font-size:13px;font-weight:600;color:var(--mute);
     padding:16px 16px 12px 0;
   }
   .price td{padding:16px 16px 16px 0;border-top:1px solid var(--rule);vertical-align:top;font-size:15.5px}
-  .price td.k{font-weight:700;white-space:nowrap;width:26%}
-  .price td.v{white-space:nowrap;width:26%}
-  .price td.v b{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--mark);letter-spacing:-.01em}
+  .price td.k{font-weight:700;width:24%}
+  .price td.v{width:26%}
+  .price td.v b{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--mark);letter-spacing:-.01em;white-space:nowrap;display:inline-block}
   .price td.v b i{font-family:var(--sans);font-style:normal;font-size:13px;font-weight:400;color:var(--mute);margin-left:3px}
   .price td.n{color:var(--slate);font-size:14.5px;line-height:1.65}
 
@@ -154,6 +154,10 @@
     .hero{padding-top:48px}
     .hero p{font-size:17px}
     section{padding-top:58px}
+    .cv .row{flex-wrap:wrap;gap:2px;padding:14px 0}
+    .cv .co{width:100%;font-size:19px}
+    .cv .role{width:auto;margin-right:8px}
+    .cv .say{width:100%}
     .cmp td:first-child{width:46%}
     .cmp td,.price td{padding-right:10px;font-size:15px}
     .price td.v b{font-size:17px}
