@@ -115,6 +115,17 @@
   .work .shot picture{display:block}
   .work .shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:2px}
 
+  /* ---------- public products ---------- */
+  .subhead{font-size:18.5px;font-weight:700;letter-spacing:-.01em;margin-top:30px;padding-top:26px;border-top:1px solid var(--rule)}
+  .subnote{font-size:14.5px;color:var(--slate);margin-top:6px}
+  .products{margin-top:14px;display:grid;gap:12px}
+  .product{display:block;border:1px solid var(--rule);border-radius:4px;padding:18px 20px;background:#fff}
+  .product:hover{border-color:var(--mark)}
+  .product-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .product-name{font-family:var(--serif);font-size:19px;font-weight:700}
+  .product-domain{font-size:13.5px;color:var(--mark-deep)}
+  .product-desc{display:block;font-size:15px;color:#3d4759;margin-top:6px;line-height:1.7}
+
   /* ---------- footer ---------- */
   footer{background:#081a33;padding:0 0 46px;margin-top:72px}
   footer .wrap{
@@ -141,6 +152,8 @@
     .top{padding-top:26px}
     .sec{padding-top:56px}
     footer{margin-top:56px}
+    .subhead{margin-top:24px;padding-top:22px}
+    .product{padding:16px}
     .cv .row{flex-wrap:wrap;gap:2px;padding:14px 0}
     .cv .co{width:100%;font-size:19px}
     .cv .role{width:auto;margin-right:8px}
@@ -226,6 +239,18 @@
           </figure>
           <div class="res">转化率与人均产出</div>
         </div>
+      </div>
+      <h3 class="subhead" id="products-h">公开产品</h3>
+      <p class="subnote">两个面向公众长期在线的自研产品。</p>
+      <div class="products" aria-labelledby="products-h">
+        <a class="product" href="https://miji123.com" target="_blank" rel="noopener">
+          <span class="product-head"><span class="product-name">秘籍123</span><span class="product-domain">miji123.com ↗</span></span>
+          <span class="product-desc">中文 AI 技能（Agent Skill）导航站：按岗位、场景、行业、领域找技能，每个技能都有中文说明和使用示例，可一键复制给 WorkBuddy、豆包工作、千问办公、ChatGPT 等 AI 工作台安装。</span>
+        </a>
+        <a class="product" href="https://fdemiji.com" target="_blank" rel="noopener">
+          <span class="product-head"><span class="product-name">FDE秘籍</span><span class="product-domain">fdemiji.com ↗</span></span>
+          <span class="product-desc">人人都是 FDE。面向中文读者的 AI 落地内容索引：按岗位、场景、行业、领域收集技术、软件、科研和故事；每篇都有中文导读，可复制给 AI 帮我读。</span>
+        </a>
       </div>
     </div>
   </section>
